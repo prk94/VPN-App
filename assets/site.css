@@ -1,0 +1,311 @@
+:root {
+  --ink: #060a12;
+  --raised: #0b111d;
+  --slate: #111a2b;
+  --line: #27344f;
+  --white: #f3f6fb;
+  --mist: #a9b4c8;
+  --teal: #2dd4bf;
+  --teal-ink: #04231f;
+  --amber: #fbbf24;
+  --measure: 46rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--mist);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--white);
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--teal);
+  color: var(--teal-ink);
+  padding: 0.5rem 0.75rem;
+  z-index: 10;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+/* ---- Header and footer ---- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--mist);
+  text-decoration: none;
+  padding-block: 0.35rem;
+  display: inline-block;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--white);
+}
+
+nav a[aria-current="page"] {
+  box-shadow: 0 2px 0 var(--teal);
+}
+
+.site-footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
+  background: var(--raised);
+  font-size: 0.95rem;
+}
+
+.site-footer .wrap {
+  padding-block: 1.75rem 2.25rem;
+}
+
+.site-footer p {
+  margin: 0.4rem 0;
+}
+
+/* ---- Text ---- */
+
+h1,
+h2,
+h3 {
+  color: var(--white);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 2.75rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.4rem;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+strong {
+  color: var(--white);
+}
+
+code {
+  font: 0.92em ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--slate);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  color: var(--white);
+}
+
+/* ---- Home ---- */
+
+.hero {
+  padding-block: clamp(3rem, 9vw, 6rem) 2.5rem;
+  max-width: 44rem;
+}
+
+.lede {
+  font-size: 1.2rem;
+  color: var(--mist);
+  margin: 0 0 1.75rem;
+}
+
+.pill {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--slate);
+  color: var(--white);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+}
+
+.note {
+  border-left: 3px solid var(--amber);
+  background: var(--slate);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+}
+
+.note p {
+  margin: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  list-style: none;
+}
+
+.cards li {
+  background: var(--slate);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.cards h3 {
+  margin-top: 0;
+}
+
+.cards p {
+  margin: 0;
+}
+
+.steps {
+  padding-left: 1.3rem;
+}
+
+.steps li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+.steps li::marker {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* ---- Documents ---- */
+
+.doc {
+  max-width: var(--measure);
+  padding-top: clamp(2rem, 6vw, 3.5rem);
+}
+
+.doc .meta {
+  color: var(--mist);
+  margin-top: -0.4rem;
+}
+
+.doc ul {
+  padding-left: 1.2rem;
+}
+
+.doc li {
+  margin-bottom: 0.4rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 30rem;
+  font-size: 0.97rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--white);
+  background: var(--slate);
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+
+summary {
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details p {
+  margin: 0.6rem 0 0;
+}

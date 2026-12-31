@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support: SecureVPN</title>
+<meta name="description" content="Common questions about SecureVPN for Android and how to report a problem.">
+<meta name="theme-color" content="#060a12">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#2dd4bf" d="M16 2 4 6.5v8.2c0 7.3 4.9 12.9 12 15.3 7.1-2.4 12-8 12-15.3V6.5z"/><path fill="none" stroke="#04231f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m10.5 16 4 4 7-8"/></svg><span>SecureVPN</span></a>
+<nav aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="support.html" aria-current="page">Support</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="doc">
+<h1>Support</h1>
+<p class="meta">Common questions, and how to report a problem.</p>
+
+<h2>Common questions</h2>
+
+<details><summary>Where do I get a configuration file?</summary>
+<p>From your VPN provider. Many providers offer a WireGuard configuration download in their account pages. If you run your own WireGuard server, create a peer for your phone and export its <code>.conf</code> file. SecureVPN does not supply configurations.</p></details>
+
+<details><summary>The app says the file is not a valid WireGuard configuration.</summary>
+<p>The file must be a plain-text WireGuard <code>.conf</code> file with an <code>[Interface]</code> section and at least one <code>[Peer]</code> section, and be smaller than 64 KB. Download it again from your provider, and do not edit it in an app that changes its formatting.</p></details>
+
+<details><summary>It stays on "Connecting" or says the server is not responding.</summary>
+<p>The app reports a connection only after the server answers. Check that your subscription is active, that the configuration has not been replaced by a newer one, and that the network you are on allows VPN traffic. Some networks block the UDP port a provider uses.</p></details>
+
+<details><summary>How do I turn on a kill switch?</summary>
+<p>Open Android Settings, go to Network and internet, then VPN, tap the gear next to SecureVPN, and turn on "Always-on VPN" and "Block connections without VPN". The names differ slightly between phone makers. With both on, Android blocks traffic whenever the VPN is not connected. The Security and privacy screen in the app can open these settings for you.</p></details>
+
+<details><summary>Why does the app say "Partial coverage" instead of "Protected"?</summary>
+<p>Your configuration routes only some traffic through the tunnel. This is a choice made in the configuration (its <code>AllowedIPs</code>). Turn on "Force full tunnel" in the app's settings, or ask your provider for a full-tunnel configuration.</p></details>
+
+<details><summary>Does SecureVPN keep logs of what I do?</summary>
+<p>No. The app keeps no record of your traffic and sends nothing to the developer. Your VPN provider runs the server and has its own policy. See the <a href="privacy.html">Privacy policy</a>.</p></details>
+
+<details><summary>How do I delete my data?</summary>
+<p>Delete a profile in the app to remove its configuration. To remove everything, uninstall the app or clear its data in Android settings. The developer holds no data about you.</p></details>
+
+<details><summary>Can I move my profiles to a new phone?</summary>
+<p>Not through backup. Profiles are deliberately left out of Android backups because they contain a private key. Import the configuration files again on the new phone.</p></details>
+
+<h2>Report a problem</h2>
+<p>Open an issue in the <a href="https://github.com/prk94/VPN-App/issues">issue tracker</a>. It helps to include:</p>
+<ul>
+<li>your phone model and Android version;</li>
+<li>the app version, shown on the About screen;</li>
+<li>what you did, what you expected and what happened, including any error text.</li>
+</ul>
+<div class="note"><p><strong>Never post a configuration file or private key.</strong> The issue tracker is public. Anyone holding your private key can use your VPN account.</p></div>
+
+<h2>Report a security problem</h2>
+<p>If you believe you have found a security flaw, please do not publish its details. Open an issue that says only that you have a security report, and the developer will arrange a private way to receive it.</p>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>SecureVPN is an independent app. It is not affiliated with or endorsed by the WireGuard project or any VPN provider.</p>
+<p>"WireGuard" is a registered trademark of Jason A. Donenfeld.</p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms and conditions</a> · <a href="support.html">Support</a></p>
+</div>
+</footer>
+</body>
+</html>

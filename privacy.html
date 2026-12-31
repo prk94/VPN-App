@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy: SecureVPN</title>
+<meta name="description" content="What the SecureVPN Android app stores, what leaves your device, and what the developer receives: nothing.">
+<meta name="theme-color" content="#060a12">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#2dd4bf" d="M16 2 4 6.5v8.2c0 7.3 4.9 12.9 12 15.3 7.1-2.4 12-8 12-15.3V6.5z"/><path fill="none" stroke="#04231f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m10.5 16 4 4 7-8"/></svg><span>SecureVPN</span></a>
+<nav aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="privacy.html" aria-current="page">Privacy policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="support.html">Support</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="doc">
+<h1>Privacy policy</h1>
+<p class="meta">Effective 1 January 2027. This policy covers the SecureVPN app for Android and this website.</p>
+
+<h2>Summary</h2>
+<ul>
+<li>The developer of SecureVPN does not collect, receive, sell or share any personal data through the app.</li>
+<li>The app has no account, no advertising, no analytics and no crash reporting.</li>
+<li>The developer runs no VPN server and no other server that the app contacts.</li>
+<li>Everything the app saves stays on your device, encrypted.</li>
+<li>Your VPN traffic goes to the server named in the configuration you import. That server belongs to your VPN provider, and the provider's own privacy policy applies to it.</li>
+</ul>
+
+<h2>Who is responsible</h2>
+<p>SecureVPN is published by an independent developer (GitHub: prk94). You can reach the developer through the <a href="https://github.com/prk94/VPN-App/issues">issue tracker of this website's repository</a>. Please do not post private keys or configuration files there.</p>
+
+<h2>Data the app stores on your device</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">How it is kept</th></tr></thead>
+<tbody>
+<tr><td>WireGuard configurations you import: private key, server address and public key, tunnel addresses, DNS servers, routes</td><td>To set up the VPN tunnel you ask for</td><td>Encrypted with AES-256-GCM. The encryption key is created in the Android Keystore and cannot be exported from it.</td></tr>
+<tr><td>The name you give each profile, and which profile is selected</td><td>To show and choose your profiles</td><td>On the device, in the app's private storage</td></tr>
+<tr><td>Your settings in the app</td><td>To remember your choices</td><td>On the device, in the app's private storage</td></tr>
+<tr><td>Whether a VPN connection was wanted</td><td>To bring the tunnel back after Android restarts the app</td><td>On the device, in the app's private storage</td></tr>
+</tbody>
+</table>
+</div>
+<p>This data is excluded from Android cloud backup and from device-to-device transfer. The app does not send it to the developer or to anyone else.</p>
+<p>Connection time and the amount of data sent and received are shown on screen while you are connected. They are not saved and not sent anywhere.</p>
+
+<h2>Data the developer receives</h2>
+<p>None. The app contains no code that sends information to the developer.</p>
+
+<h2>What leaves your device</h2>
+<ul>
+<li><strong>Your VPN traffic.</strong> While connected, your internet traffic is encrypted and sent to the VPN server in your configuration. The operator of that server can see the traffic that leaves it and the IP address you connect from. SecureVPN cannot check what that operator records.</li>
+<li><strong>A DNS lookup of the server's name.</strong> If your configuration names the server by host name and not by IP address, the name is looked up through the network you are on before the tunnel exists. With the setting "Recover from server address changes" turned on (it is off by default), the name is looked up again if the server stops answering. That network and its DNS resolver can therefore see which VPN server name you use.</li>
+</ul>
+<p>The app makes no other network requests.</p>
+
+<h2>How the app uses Android's VPN service</h2>
+<p>SecureVPN uses Android's <code>VpnService</code> to create a device-level tunnel to the WireGuard server you chose. This is the app's core function. The app does not use the VPN service to collect personal data, and does not redirect or alter your traffic for advertising or any other commercial purpose.</p>
+
+<h2>Permissions</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Permission</th><th scope="col">Purpose</th></tr></thead>
+<tbody>
+<tr><td>VPN connection (asked by Android when you first connect)</td><td>Create the tunnel</td></tr>
+<tr><td>Internet</td><td>Send WireGuard packets to your VPN server</td></tr>
+<tr><td>Network state</td><td>Notice when Wi-Fi or mobile data changes, to keep or restore the tunnel</td></tr>
+<tr><td>Foreground service</td><td>Keep the VPN running while the app is in the background</td></tr>
+<tr><td>Notifications</td><td>Show the VPN status notification</td></tr>
+</tbody>
+</table>
+</div>
+<p>The app does not ask for your location, contacts, photos, microphone, camera, phone number, or the list of installed apps. Files are chosen through Android's own file picker, so the app can read only the file you pick.</p>
+
+<h2>Diagnostic logs</h2>
+<p>The app writes short technical lines to Android's system log on your device, such as state changes and error codes. These lines do not contain private keys, configuration contents or profile names. They stay on the device unless you choose to share them.</p>
+
+<h2>Keeping and deleting data</h2>
+<ul>
+<li>Deleting a profile in the app removes its stored configuration.</li>
+<li>Clearing the app's data in Android settings, or uninstalling the app, removes everything the app stored.</li>
+<li>The developer holds no data about you, so there is nothing for the developer to delete.</li>
+</ul>
+
+<h2>Security</h2>
+<p>The app relies on the WireGuard protocol and the Android Keystore to protect your traffic and your stored configurations. No software can guarantee complete security, and this app does not claim to. A device that is compromised or rooted can expose data that the app protects on an intact device.</p>
+
+<h2>Children</h2>
+<p>SecureVPN is not directed at children under 13, and the developer does not knowingly collect data from anyone, including children.</p>
+
+<h2>Other parties</h2>
+<ul>
+<li><strong>Your VPN provider.</strong> It operates the server and has its own privacy policy.</li>
+<li><strong>Google Play.</strong> If you install the app from Google Play, Google handles the download and updates under Google's privacy policy.</li>
+<li><strong>This website.</strong> It is hosted on GitHub Pages. GitHub may record technical information such as the IP addresses of visitors under GitHub's privacy statement. The site itself sets no cookies and loads no analytics, advertising or third-party scripts.</li>
+</ul>
+
+<h2>Changes to this policy</h2>
+<p>If the app changes in a way that affects this policy, the policy will be updated on this page and its effective date will change. Earlier versions remain visible in the history of this website's public repository.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy can be raised in the <a href="https://github.com/prk94/VPN-App/issues">issue tracker</a>.</p>
+</article>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>SecureVPN is an independent app. It is not affiliated with or endorsed by the WireGuard project or any VPN provider.</p>
+<p>"WireGuard" is a registered trademark of Jason A. Donenfeld.</p>
+<p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms and conditions</a> · <a href="support.html">Support</a></p>
+</div>
+</footer>
+</body>
+</html>
