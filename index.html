@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VPN - Safe and Secure: a private WireGuard VPN app for Android</title>
-<meta name="description" content="VPN - Safe and Secure connects your Android phone to your own VPN provider over WireGuard. No account, no ads, no tracking, and your keys never leave the phone.">
+<title>VPN - Safe and Secure: a private VPN app for Android</title>
+<meta name="description" content="VPN - Safe and Secure keeps your browsing private on public Wi-Fi. No sign-up, no ads, and the app collects nothing about you.">
 <meta name="theme-color" content="#07101f">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,19 +21,19 @@
 </header>
 <section class="hero wrap">
 <div>
-<p class="eyebrow">WireGuard® VPN app for Android</p>
+<p class="eyebrow">Private VPN app for Android</p>
 <h1>The VPN app that keeps <em>nothing</em> about you.</h1>
-<p class="lede">One tap connects your phone to the VPN provider you already trust. No sign-up, no ads, no tracking. Your keys stay on your phone, locked away.</p>
+<p class="lede">Use café, hotel and airport Wi-Fi without strangers reading along. No sign-up, no ads, and nothing about you is ever collected.</p>
 <div class="cta"><span class="store">Coming soon to Google Play</span><a href="#how">See how it works</a></div>
 <dl class="facts">
 <div><dt>accounts to create</dt><dd>0</dd></div>
-<div><dt>ads and trackers</dt><dd>0</dd></div>
+<div><dt>ads</dt><dd>0</dd></div>
+<div><dt>details collected</dt><dd>0</dd></div>
 <div><dt>tap to connect</dt><dd>1</dd></div>
-<div><dt>permissions, all explained</dt><dd>5</dd></div>
 </dl>
 </div>
 <figure class="phone-fig">
-<div class="phone" role="img" aria-label="The app's home screen: status Protected, a large Disconnect button, the profile in use, connection time and speed.">
+<div class="phone" role="img" aria-label="The app's home screen: it says Protected, with one large button to disconnect.">
 <div class="p-head"><svg viewBox="0 0 24 24"><path fill="rgba(45,212,191,.16)" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l7.5 3.2v5.8c0 4.7-3.2 8.900-7.5 10-4.300-1.100-7.500-5.300-7.500-10V5.700L12 2.500z"/><path fill="#2dd4bf" d="M12 7.200l3.500 1.500v2.700c0 2.200-1.500 4.200-3.500 4.800-2-.6-3.500-2.600-3.500-4.800V8.700L12 7.200z"/></svg>VPN - Safe and Secure</div>
 <div class="p-center">
 <div class="p-pill"><i></i>Connected</div>
@@ -52,17 +52,17 @@
 <section class="band">
 <div class="wrap">
 <div class="band-head">
-<div><p class="eyebrow">Why people choose it</p><h2>Simple on the surface. Careful underneath.</h2></div>
-<p>Most VPN apps want an account, show ads, or quietly measure what you do. This one was built the other way round: it does one job, and it has nowhere to send your data.</p>
+<div><p class="eyebrow">Why people choose it</p><h2>Privacy without the catch</h2></div>
+<p>Many VPN apps ask you to sign up, show you ads, or quietly keep track of what you do. This one does none of that. It has one job: keeping your connection private.</p>
 </div>
 <dl class="spec">
-<div><span>Privacy</span><dt>Nothing to sign up for</dt><dd>No account, no email, no ads, no analytics, no crash reports. The developer runs no server, so there is nothing for the app to report to.</dd></div>
-<div><span>Your keys</span><dt>Locked to your phone</dt><dd>Your VPN configuration is encrypted with a key that lives inside Android's secure Keystore. It is left out of cloud backups and never shown on screen after import.</dd></div>
-<div><span>Honest status</span><dt>"Protected" means protected</dt><dd>The green status appears only after your server has answered and all traffic runs through the tunnel. If coverage is partial, the app says so.</dd></div>
-<div><span>Leak guard</span><dt>No side doors</dt><dd>DNS lookups go through the tunnel, and IPv6 is routed or blocked so it cannot slip around the VPN. Works with Android's Always-on VPN.</dd></div>
-<div><span>On the move</span><dt>Picks itself back up</dt><dd>Lose Wi-Fi in the lift? The tunnel waits and reconnects by itself when the network returns, and comes back after Android restarts the app.</dd></div>
-<div><span>Profiles</span><dt>Home, work, travel</dt><dd>Save several configurations, give them your own names, and switch between them in two taps.</dd></div>
-<div><span>Engine</span><dt>Real WireGuard inside</dt><dd>The tunnel runs on the WireGuard project's own Android library, a modern protocol known for quick connections. The app adds no cryptography of its own.</dd></div>
+<div><span>Public Wi-Fi</span><dt>Safe at the café, hotel and airport</dt><dd>Everything you send is scrambled before it leaves your phone, so people sharing the same Wi-Fi cannot read it.</dd></div>
+<div><span>No sign-up</span><dt>Open it and go</dt><dd>No account, no email address, no password to remember. And no ads, ever.</dd></div>
+<div><span>Nothing collected</span><dt>We don't know what you do</dt><dd>The app never sends us anything: not the sites you visit, not your name, not your location. There is nothing for us to sell or lose.</dd></div>
+<div><span>Honest</span><dt>Green means you are protected</dt><dd>The app says "Protected" only when your connection really is. If something is wrong, it tells you plainly and does not pretend.</dd></div>
+<div><span>Reliable</span><dt>Reconnects by itself</dt><dd>Lost signal in a lift or on a train? The app picks the connection back up as soon as your internet returns.</dd></div>
+<div><span>Simple</span><dt>One big button</dt><dd>Tap once to connect, tap again to disconnect. Keep separate set-ups for home, work and travel, and switch in two taps.</dd></div>
+<div><span>Locked away</span><dt>Your VPN details stay on your phone</dt><dd>They are stored in locked form that only your phone can open, and they are never copied to the cloud.</dd></div>
 </dl>
 </div>
 </section>
@@ -70,45 +70,40 @@
 <section class="band">
 <div class="wrap">
 <div class="band-head">
-<div><p class="eyebrow">The route</p><h2>Where your traffic goes, and who sees what</h2></div>
-<p>A VPN does not make traffic vanish. It changes who can read it. Here is the whole journey, with nothing left out.</p>
+<div><p class="eyebrow">How a VPN protects you</p><h2>Who can see what you do online?</h2></div>
+<p>Without a VPN, the Wi-Fi you are on can watch where you go. With one, your connection travels inside a private tunnel. Here is the whole journey.</p>
 </div>
 <ol class="route">
-<li class="stop"><span class="sees">Holds your keys</span><h3>Your phone</h3><p>The app encrypts everything before it leaves. Your configuration stays here and nowhere else.</p></li>
-<li class="stop"><span class="sees">Sees scrambled data only</span><h3>Wi-Fi or mobile network</h3><p>With a full-tunnel profile, the café Wi-Fi or your mobile operator sees only encrypted packets going to your provider.</p></li>
-<li class="stop"><span class="sees">Sees where you go</span><h3>Your VPN provider</h3><p>Its server opens the tunnel and sends your traffic on. Pick a provider whose privacy policy you trust.</p></li>
-<li class="stop"><span class="sees">See the provider, not you</span><h3>Websites and apps</h3><p>They see your provider's address in place of your own.</p></li>
+<li class="stop"><span class="sees">Starts here</span><h3>Your phone</h3><p>The app scrambles everything before it leaves your phone.</p></li>
+<li class="stop"><span class="sees">Cannot read it</span><h3>Wi-Fi or mobile network</h3><p>The café Wi-Fi or your mobile company sees only scrambled data passing through.</p></li>
+<li class="stop"><span class="sees">Carries it for you</span><h3>Your VPN service</h3><p>It unscrambles your traffic and sends it on, so choose a VPN service you trust.</p></li>
+<li class="stop"><span class="sees">See the VPN, not you</span><h3>Websites and apps</h3><p>They see your VPN service's location in place of your own.</p></li>
 </ol>
-<ul class="legend"><li><i></i>Encrypted by WireGuard</li><li><i></i>Ordinary internet traffic</li></ul>
-<p class="offroute"><strong>And the developer of this app?</strong> Not on the route. The app never contacts us, so we could not see your traffic even if we wanted to.</p>
+<ul class="legend"><li><i></i>Private tunnel (scrambled)</li><li><i></i>Normal internet</li></ul>
+<p class="offroute"><strong>And us, the makers of this app?</strong> We are not on this journey at all. The app never contacts us, so we could not see what you do even if we wanted to.</p>
 </div>
 </section>
 
 <section class="band" id="how">
 <div class="wrap">
 <div class="band-head">
-<div><p class="eyebrow">Getting started</p><h2>Connected in three steps</h2></div>
-<p>If you already pay for a VPN that supports WireGuard, or run your own server, you are a couple of minutes away.</p>
+<div><p class="eyebrow">Getting started</p><h2>Set up in three steps</h2></div>
+<p>It takes a couple of minutes, and you only do it once.</p>
 </div>
-<p class="need"><strong>You bring the VPN provider.</strong> The app does not include a server or a subscription. It works with a WireGuard <code>.conf</code> file from a provider or server you trust.</p>
 <div class="how">
 <ol class="steps">
-<li><div><h3>Download your configuration</h3><p>Sign in to your VPN provider and download its WireGuard <code>.conf</code> file to your phone.</p></div></li>
-<li><div><h3>Import it</h3><p>Pick the file in the app. It is checked line by line, then stored encrypted. A broken file is rejected with the reason.</p></div></li>
-<li><div><h3>Tap Connect</h3><p>Android asks once for permission to set up a VPN. After that, one tap is all it takes.</p></div></li>
+<li><div><h3>Get the set-up file from your VPN service</h3><p>Sign in on your VPN service's website and download its set-up file to your phone. It is called a "WireGuard" file.</p></div></li>
+<li><div><h3>Open the file in the app</h3><p>Tap Import and choose the file. The app checks it and saves it safely. If something is wrong with the file, it tells you what.</p></div></li>
+<li><div><h3>Tap Connect</h3><p>Your phone asks once if the app may set up a VPN. Say OK, and from then on one tap is all it takes.</p></div></li>
 </ol>
-<figure class="conf">
-<pre aria-hidden="true"><b>[Interface]</b>
-PrivateKey = <s>xxxxxxxxxxxxxxxxxxxxxx</s>
-Address    = <i>set by your provider</i>
-DNS        = <i>set by your provider</i>
-
-<b>[Peer]</b>
-PublicKey  = <s>xxxxxxxxxxxxxxxxxxxxxx</s>
-Endpoint   = <i>your provider's server</i>
-AllowedIPs = 0.0.0.0/0, ::/0</pre>
-<figcaption>What a WireGuard file looks like. Yours comes from your provider; the app ships with none.</figcaption>
-</figure>
+<div class="needs">
+<h3>What you need</h3>
+<ul>
+<li><strong>An Android phone</strong> running Android 8.0 or newer.</li>
+<li><strong>A VPN service.</strong> This app connects you to one; it does not come with one. Many VPN services work: look for "WireGuard" among the options they offer.</li>
+<li><strong>Two minutes.</strong></li>
+</ul>
+</div>
 </div>
 </div>
 </section>
@@ -117,12 +112,12 @@ AllowedIPs = 0.0.0.0/0, ::/0</pre>
 <div class="wrap">
 <div class="band-head">
 <div><p class="eyebrow">Good to know</p><h2>What we will not promise</h2></div>
-<p>Plenty of VPN apps promise the impossible. You should know exactly what you are getting before you install.</p>
+<p>Some VPN apps promise the impossible. We would rather you know exactly what you are getting.</p>
 </div>
 <ul class="limits">
-<li><h3>It is an app, not a VPN service</h3><p>Your provider runs the server and has its own privacy policy. This app is the secure door to it.</p></li>
-<li><h3>A VPN is not invisibility</h3><p>It hides your traffic from the network you are on. It does not make you anonymous, and no app can promise complete security.</p></li>
-<li><h3>The kill switch is Android's</h3><p>Turn on "Always-on VPN" and "Block connections without VPN" in Android's settings to block traffic whenever the VPN is off. The app shows you where.</p></li>
+<li><h3>You need your own VPN service</h3><p>This app is the secure door to it. The VPN service itself comes from a company you choose.</p></li>
+<li><h3>A VPN does not make you invisible</h3><p>It keeps the network you are on from reading your traffic. It cannot stop websites you log in to from knowing it is you, and no app can promise perfect security.</p></li>
+<li><h3>One phone setting makes it stronger</h3><p>Turn on "Always-on VPN" and "Block connections without VPN" in your phone's settings, and the phone blocks the internet whenever the VPN is off. The app shows you where to find it.</p></li>
 </ul>
 </div>
 </section>
@@ -130,18 +125,18 @@ AllowedIPs = 0.0.0.0/0, ::/0</pre>
 <section class="band">
 <div class="wrap split">
 <div><p class="eyebrow">Questions</p><h2>Asked before installing</h2>
-<p>More answers, and how to report a problem, are on the <a href="support.html">Support</a> page.</p></div>
+<p>More answers, and how to get help, are on the <a href="support.html">Support</a> page.</p></div>
 <div>
-<details open><summary>Do I need a VPN subscription?</summary>
-<p>You need access to a WireGuard server: a VPN provider that offers WireGuard configuration files, or a server of your own. The app itself has no subscription.</p></details>
-<details><summary>Does the app keep logs of what I do?</summary>
-<p>No. It keeps no record of your traffic and sends nothing to the developer. The <a href="privacy.html">Privacy policy</a> lists everything the app stores, all of it on your phone.</p></details>
-<details><summary>Which permissions does it ask for?</summary>
-<p>Five: internet, network state, two for keeping the VPN running in the background, and notifications for the status notice. No location, contacts, photos, camera or microphone.</p></details>
-<details><summary>Can I move my profiles to a new phone?</summary>
-<p>Import the configuration files again on the new phone. Profiles are deliberately left out of backups because they contain your private key.</p></details>
+<details open><summary>Do I need to pay for a VPN?</summary>
+<p>You need a VPN service to connect to, and those are usually paid. The app works with VPN services that offer "WireGuard" set-up files.</p></details>
+<details><summary>Can the app see what I do online?</summary>
+<p>No. It keeps no record of what you do and sends nothing to us. The <a href="privacy.html">Privacy policy</a> lists the few things the app saves, all of them on your own phone.</p></details>
+<details><summary>What does the app ask permission for?</summary>
+<p>Only what a VPN needs: using the internet, and showing a notice while the VPN is on. It never asks for your location, contacts, photos, camera or microphone.</p></details>
+<details><summary>I got a new phone. What now?</summary>
+<p>Install the app and open your set-up file again on the new phone. For your safety, VPN details are not copied through phone backups.</p></details>
 <details><summary>Which phones does it work on?</summary>
-<p>Phones and tablets running Android 8.0 or later.</p></details>
+<p>Phones and tablets running Android 8.0 or newer.</p></details>
 </div>
 </div>
 </section>
@@ -149,9 +144,9 @@ AllowedIPs = 0.0.0.0/0, ::/0</pre>
 <section class="band final">
 <div class="wrap">
 <h2>Your VPN, minus the watching.</h2>
-<p>VPN - Safe and Secure is on its way to Google Play. Until then, read exactly what it stores in the <a href="privacy.html">Privacy policy</a>.</p>
+<p>VPN - Safe and Secure is on its way to Google Play. Until then, you can read exactly what it saves in the <a href="privacy.html">Privacy policy</a>.</p>
 <span class="store">Coming soon to Google Play</span>
-<ul class="req"><li>Android 8.0 or later</li><li>Works with any WireGuard provider</li><li>No account</li></ul>
+<ul class="req"><li>Android 8.0 or newer</li><li>No sign-up</li><li>No ads</li></ul>
 </div>
 </section>
 

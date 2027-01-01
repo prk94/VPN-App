@@ -625,42 +625,31 @@ nav ul {
   margin: 0;
 }
 
-.conf {
-  margin: 0;
-}
-
-.conf pre {
-  margin: 0;
-  background: var(--night);
-  color: var(--haze);
+.needs {
+  background: var(--card);
+  border: 1px solid var(--rule);
   border-radius: 18px;
-  padding: 1.5rem 1.5rem 1.6rem;
-  font: 0.88rem/1.9 var(--mono);
-  overflow-x: auto;
-  box-shadow: 0 1.5rem 3rem -1.5rem rgba(12, 22, 38, 0.5);
+  padding: 1.6rem 1.75rem 1.4rem;
 }
 
-.conf pre b {
-  color: var(--tunnel);
-  font-weight: 600;
+.needs ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.conf pre i {
-  font-style: normal;
-  color: var(--amber);
+.needs li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 2rem;
+  border-top: 1px solid var(--rule);
 }
 
-.conf pre s {
-  text-decoration: none;
-  background: #34456a;
-  color: transparent;
-  border-radius: 3px;
-  user-select: none;
-}
-
-.conf figcaption {
-  font-size: 0.95rem;
-  margin-top: 0.9rem;
+.needs li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--tunnel-deep);
+  font-weight: 700;
 }
 
 .need {
