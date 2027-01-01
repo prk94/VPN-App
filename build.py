@@ -77,7 +77,6 @@ def page(file, title, description, body, mast=None, eyebrow=NAME):
 <div>
 <a class="brand" href="index.html">{LOGO}<span>{NAME}</span></a>
 <p>An independent app. It is not affiliated with or endorsed by the WireGuard project or any VPN provider.</p>
-<p>"WireGuard" is a registered trademark of Jason A. Donenfeld.</p>
 </div>
 <ul>
 <li><a href="privacy.html">Privacy policy</a></li>
