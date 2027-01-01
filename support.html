@@ -5,24 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support: VPN - Safe and Secure</title>
 <meta name="description" content="Common questions about VPN - Safe and Secure for Android and how to report a problem.">
-<meta name="theme-color" content="#060a12">
+<meta name="theme-color" content="#07101f">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="docs">
 <a class="skip" href="#main">Skip to content</a>
+<div class="mast doc-mast">
 <header class="site-header">
 <div class="wrap">
-<a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#2dd4bf" d="M16 2 4 6.5v8.2c0 7.3 4.9 12.9 12 15.3 7.1-2.4 12-8 12-15.3V6.5z"/><path fill="none" stroke="#04231f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m10.5 16 4 4 7-8"/></svg><span>VPN - Safe and Secure</span></a>
+<a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(45,212,191,.16)" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l7.5 3.2v5.8c0 4.7-3.2 8.900-7.5 10-4.300-1.100-7.500-5.300-7.500-10V5.700L12 2.500z"/><path fill="#2dd4bf" d="M12 7.200l3.500 1.500v2.700c0 2.200-1.500 4.200-3.500 4.800-2-.6-3.500-2.600-3.500-4.800V8.700L12 7.200z"/></svg><span>VPN - Safe and Secure</span></a>
 <nav aria-label="Site"><ul><li><a href="index.html">Home</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="support.html" aria-current="page">Support</a></li></ul></nav>
 </div>
 </header>
-<main id="main" class="wrap">
-<article class="doc">
+<div class="doc-title wrap">
+<p class="eyebrow">VPN - Safe and Secure</p>
 <h1>Support</h1>
 <p class="meta">Common questions, and how to report a problem.</p>
+</div>
+</div>
+<main id="main">
+<div class="wrap doc-layout">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#common-questions">Common questions</a></li><li><a href="#report-a-problem">Report a problem</a></li><li><a href="#report-a-security-problem">Report a security problem</a></li></ol></nav>
+<article class="doc">
 
-<h2>Common questions</h2>
+<h2 id="common-questions">Common questions</h2>
 
 <details><summary>Where do I get a configuration file?</summary>
 <p>From your VPN provider. Many providers offer a WireGuard configuration download in their account pages. If you run your own WireGuard server, create a peer for your phone and export its <code>.conf</code> file. The app does not supply configurations.</p></details>
@@ -48,7 +56,7 @@
 <details><summary>Can I move my profiles to a new phone?</summary>
 <p>Not through backup. Profiles are deliberately left out of Android backups because they contain a private key. Import the configuration files again on the new phone.</p></details>
 
-<h2>Report a problem</h2>
+<h2 id="report-a-problem">Report a problem</h2>
 <p>Open an issue in the <a href="https://github.com/prk94/VPN-App/issues">issue tracker</a>. It helps to include:</p>
 <ul>
 <li>your phone model and Android version;</li>
@@ -57,16 +65,23 @@
 </ul>
 <div class="note"><p><strong>Never post a configuration file or private key.</strong> The issue tracker is public. Anyone holding your private key can use your VPN account.</p></div>
 
-<h2>Report a security problem</h2>
+<h2 id="report-a-security-problem">Report a security problem</h2>
 <p>If you believe you have found a security flaw, please do not publish its details. Open an issue that says only that you have a security report, and the developer will arrange a private way to receive it.</p>
 </article>
-
+</div>
 </main>
 <footer class="site-footer">
 <div class="wrap">
-<p>VPN - Safe and Secure is an independent app. It is not affiliated with or endorsed by the WireGuard project or any VPN provider.</p>
+<div>
+<a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="rgba(45,212,191,.16)" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" d="M12 2.5l7.5 3.2v5.8c0 4.7-3.2 8.900-7.5 10-4.300-1.100-7.500-5.300-7.500-10V5.700L12 2.500z"/><path fill="#2dd4bf" d="M12 7.200l3.500 1.500v2.700c0 2.200-1.500 4.200-3.500 4.800-2-.6-3.500-2.600-3.500-4.800V8.700L12 7.200z"/></svg><span>VPN - Safe and Secure</span></a>
+<p>An independent app. It is not affiliated with or endorsed by the WireGuard project or any VPN provider.</p>
 <p>"WireGuard" is a registered trademark of Jason A. Donenfeld.</p>
-<p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms and conditions</a> · <a href="support.html">Support</a></p>
+</div>
+<ul>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="terms.html">Terms and conditions</a></li>
+<li><a href="support.html">Support</a></li>
+</ul>
 </div>
 </footer>
 </body>
