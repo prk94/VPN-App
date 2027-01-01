@@ -7,7 +7,7 @@ The public website for "VPN - Safe and Secure", a WireGuard VPN client for Andro
 - `terms.html`: terms and conditions
 - `support.html`: common questions and how to report a problem
 
-Plain HTML and CSS, with no scripts, no cookies and no third-party requests. The display font
+Plain HTML and CSS, with no JavaScript, no cookies and no third-party requests. The display font
 (Bricolage Grotesque, SIL Open Font License, see `assets/fonts/OFL.txt`) is served from this
 repository. The pages are written by `python3 build.py`; edit the text there, run it, and commit
 the result. The site is made to be served by GitHub Pages from the root of the `main` branch.

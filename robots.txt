@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prk94.github.io/VPN-App/sitemap.xml

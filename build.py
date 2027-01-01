@@ -1,9 +1,13 @@
 """Builds the site's pages. Run: python3 build.py   (writes next to this file)"""
-import os, re, sys
+import html as htmllib, json, os, re, sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
 ISSUES = "https://github.com/prk94/VPN-App/issues"
 DATE = "1 January 2027"
 NAME = "VPN - Safe and Secure"
+# The address the site is served from. Change it here if the site moves to its own domain.
+BASE = "https://prk94.github.io/VPN-App/"
+MODIFIED = "2027-01-01"
+PAGES = []
 MARK = ('<path fill="rgba(45,212,191,.16)" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" '
         'd="M12 2.5l7.5 3.2v5.8c0 4.7-3.2 8.900-7.5 10-4.300-1.100-7.500-5.300-7.500-10V5.700L12 2.500z"/>'
         '<path fill="#2dd4bf" d="M12 7.200l3.500 1.500v2.700c0 2.200-1.500 4.200-3.500 4.800-2-.6-3.500-2.600-3.500-4.800V8.700L12 7.200z"/>')
@@ -39,11 +43,59 @@ def document(body, eyebrow):
     return mast, main
 
 
+def plain(fragment):
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def structured(file, description, body):
+    """Search-engine data, taken from what the page itself shows."""
+    url = BASE if file == "index.html" else BASE + file
+    items = []
+    if file == "index.html":
+        items.append({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": BASE})
+        items.append({
+            "@context": "https://schema.org", "@type": "MobileApplication", "name": NAME, "url": BASE,
+            "operatingSystem": "Android 8.0 or later", "applicationCategory": "SecurityApplication",
+            "description": description, "image": BASE + "assets/og.png",
+        })
+    faq = re.findall(r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", body, re.S)
+    if faq:
+        items.append({
+            "@context": "https://schema.org", "@type": "FAQPage", "url": url,
+            "mainEntity": [
+                {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+                for q, a in faq
+            ],
+        })
+    return "".join(
+        f'<script type="application/ld+json">{json.dumps(item, ensure_ascii=False)}</script>\n' for item in items
+    )
+
+
 def page(file, title, description, body, mast=None, eyebrow=NAME):
     nav = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if href == file else ""}>{label}</a></li>' for href, label in NAV
     )
     home = mast is not None
+    missing = file == "404.html"
+    url = BASE if file == "index.html" else BASE + file
+    data = "" if missing else structured(file, description, body)
+    if missing:
+        seo = '<meta name="robots" content="noindex">\n'
+    else:
+        PAGES.append(url)
+        seo = f'''<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{NAME}: the VPN app that keeps nothing about you">
+<meta name="twitter:card" content="summary_large_image">
+'''
     if not home:
         mast, body = document(body, eyebrow)
     html = f'''<!doctype html>
@@ -54,7 +106,7 @@ def page(file, title, description, body, mast=None, eyebrow=NAME):
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#07101f">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+{seo}{data}<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -121,8 +173,8 @@ HERO = f'''<section class="hero wrap">
 </figure>
 </section>'''
 
-page("index.html", f"{NAME}: a private VPN app for Android",
-     f"{NAME} keeps your browsing private on public Wi-Fi. No sign-up, no ads, and the app collects nothing about you.",
+page("index.html", f"{NAME} | Private VPN app for Android",
+     f"{NAME} is a private VPN app for Android. Stay safe on public Wi-Fi with one tap: no sign-up, no ads, and the app collects nothing about you.",
 f'''<section class="band">
 <div class="wrap">
 <div class="band-head">
@@ -226,8 +278,8 @@ f'''<section class="band">
 ''', mast=HERO)
 
 # ---------------------------------------------------------------- Privacy
-page("privacy.html", "Privacy policy: VPN - Safe and Secure",
-     "What the VPN - Safe and Secure Android app stores, what leaves your device, and what the developer receives: nothing.",
+page("privacy.html", f"Privacy policy | {NAME}",
+     f"The privacy policy of the {NAME} Android VPN app: no account, no ads, no tracking, and nothing is sent to the developer.",
 f'''<article class="doc">
 <h1>Privacy policy</h1>
 <p class="meta">Effective {DATE}. This policy covers the Android app "VPN - Safe and Secure" (package <code>com.safesecurevpn</code>), called "the app" below, and this website.</p>
@@ -319,8 +371,8 @@ f'''<article class="doc">
 ''')
 
 # ---------------------------------------------------------------- Terms
-page("terms.html", "Terms and conditions: VPN - Safe and Secure",
-     "The terms that apply to using the VPN - Safe and Secure Android app.",
+page("terms.html", f"Terms and conditions | {NAME}",
+     f"The terms and conditions for using the {NAME} VPN app on Android.",
 f'''<article class="doc">
 <h1>Terms and conditions</h1>
 <p class="meta">Effective {DATE}. These terms apply to the Android app "VPN - Safe and Secure" (package <code>com.safesecurevpn</code>), called "the app" below.</p>
@@ -388,8 +440,8 @@ f'''<article class="doc">
 ''')
 
 # ---------------------------------------------------------------- Support
-page("support.html", f"Support: {NAME}",
-     f"Help with {NAME} for Android: setting up, connecting, common questions and how to reach us.",
+page("support.html", f"Help and support | {NAME}",
+     f"Help with the {NAME} VPN app for Android: how to set up, fix connection problems, turn on Always-on VPN and contact us.",
 f'''<article class="doc">
 <h1>Help and support</h1>
 <p class="meta">Quick answers to the things people ask most. If yours is not here, write to us at the bottom of the page.</p>
@@ -456,3 +508,9 @@ page("404.html", "Page not found: VPN - Safe and Secure", "There is no page at t
 ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#07101f"/>'
         f'<g transform="translate(4 4)">{MARK}</g></svg>\n')
 open(os.path.join(OUT, "assets", "icon.svg"), "w").write(ICON)
+
+SITEMAP = "".join(f"<url><loc>{u}</loc><lastmod>{MODIFIED}</lastmod></url>\n" for u in PAGES)
+open(os.path.join(OUT, "sitemap.xml"), "w").write(
+    f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{SITEMAP}</urlset>\n'
+)
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
