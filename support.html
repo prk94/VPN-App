@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support: VPN - Safe and Secure</title>
-<meta name="description" content="Common questions about VPN - Safe and Secure for Android and how to report a problem.">
+<meta name="description" content="Help with VPN - Safe and Secure for Android: setting up, connecting, common questions and how to reach us.">
 <meta name="theme-color" content="#07101f">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,52 +21,65 @@
 </header>
 <div class="doc-title wrap">
 <p class="eyebrow">VPN - Safe and Secure</p>
-<h1>Support</h1>
-<p class="meta">Common questions, and how to report a problem.</p>
+<h1>Help and support</h1>
+<p class="meta">Quick answers to the things people ask most. If yours is not here, write to us at the bottom of the page.</p>
 </div>
 </div>
 <main id="main">
 <div class="wrap doc-layout">
-<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#common-questions">Common questions</a></li><li><a href="#report-a-problem">Report a problem</a></li><li><a href="#report-a-security-problem">Report a security problem</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#setting-up">Setting up</a></li><li><a href="#connecting">Connecting</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#contact-us">Contact us</a></li></ol></nav>
 <article class="doc">
 
-<h2 id="common-questions">Common questions</h2>
+<h2 id="setting-up">Setting up</h2>
 
-<details><summary>Where do I get a configuration file?</summary>
-<p>From your VPN provider. Many providers offer a WireGuard configuration download in their account pages. If you run your own WireGuard server, create a peer for your phone and export its <code>.conf</code> file. The app does not supply configurations.</p></details>
+<details><summary>What do I need before I start?</summary>
+<p>A VPN service. This app connects you to one; it does not come with one. Choose a VPN service that offers "WireGuard", then download its set-up file from its website.</p></details>
 
-<details><summary>The app says the file is not a valid WireGuard configuration.</summary>
-<p>The file must be a plain-text WireGuard <code>.conf</code> file with an <code>[Interface]</code> section and at least one <code>[Peer]</code> section, and be smaller than 64 KB. Download it again from your provider, and do not edit it in an app that changes its formatting.</p></details>
+<details><summary>Where do I find the set-up file?</summary>
+<p>Sign in on your VPN service's website and look for "WireGuard" or "manual set-up" in your account. Download the file to your phone, then open the app, tap Import and choose it. If you cannot find the file, your VPN service's help team can point you to it.</p></details>
 
-<details><summary>It stays on "Connecting" or says the server is not responding.</summary>
-<p>The app reports a connection only after the server answers. Check that your subscription is active, that the configuration has not been replaced by a newer one, and that the network you are on allows VPN traffic. Some networks block the UDP port a provider uses.</p></details>
+<details><summary>The app says my file is not valid.</summary>
+<p>The file is probably damaged or is the wrong kind. Download a fresh copy from your VPN service and import it again. Do not open and re-save it in another app first, because that can change the file.</p></details>
 
-<details><summary>How do I turn on a kill switch?</summary>
-<p>Open Android Settings, go to Network and internet, then VPN, tap the gear next to "VPN - Safe and Secure", and turn on "Always-on VPN" and "Block connections without VPN". The names differ slightly between phone makers. With both on, Android blocks traffic whenever the VPN is not connected. The Security and privacy screen in the app can open these settings for you.</p></details>
+<details><summary>Can I save more than one VPN?</summary>
+<p>Yes. Import each set-up file, give each one a name such as "Home" or "Travel", and pick the one you want before you connect.</p></details>
 
-<details><summary>Why does the app say "Partial coverage" instead of "Protected"?</summary>
-<p>Your configuration routes only some traffic through the tunnel. This is a choice made in the configuration (its <code>AllowedIPs</code>). Turn on "Force full tunnel" in the app's settings, or ask your provider for a full-tunnel configuration.</p></details>
+<h2 id="connecting">Connecting</h2>
 
-<details><summary>Does the app keep logs of what I do?</summary>
-<p>No. The app keeps no record of your traffic and sends nothing to the developer. Your VPN provider runs the server and has its own policy. See the <a href="privacy.html">Privacy policy</a>.</p></details>
+<details><summary>It keeps saying "Connecting" or "Server not responding".</summary>
+<p>The app shows "Protected" only when your VPN service has really answered. Three things to check:</p>
+<p>1. Is your internet working without the VPN?<br>2. Is your VPN subscription still active?<br>3. Try another Wi-Fi or mobile data. Some networks, such as offices and hotels, block VPNs.</p>
+<p>If it still does not connect, download a fresh set-up file from your VPN service.</p></details>
 
-<details><summary>How do I delete my data?</summary>
-<p>Delete a profile in the app to remove its configuration. To remove everything, uninstall the app or clear its data in Android settings. The developer holds no data about you.</p></details>
+<details><summary>Why does it say "Partial coverage" and not "Protected"?</summary>
+<p>Your set-up file sends only some of your traffic through the VPN. To protect everything, open Settings in the app and turn on "Force full tunnel".</p></details>
 
-<details><summary>Can I move my profiles to a new phone?</summary>
-<p>Not through backup. Profiles are deliberately left out of Android backups because they contain a private key. Import the configuration files again on the new phone.</p></details>
+<details><summary>How do I stop the internet working when the VPN is off?</summary>
+<p>Your phone can do this for you. Open your phone's Settings, go to Network and internet, then VPN, and tap the gear next to "VPN - Safe and Secure". Turn on "Always-on VPN" and "Block connections without VPN". The names can differ a little between phone makers. The Security and privacy screen in the app takes you straight there.</p></details>
 
-<h2 id="report-a-problem">Report a problem</h2>
-<p>Open an issue in the <a href="https://github.com/prk94/VPN-App/issues">issue tracker</a>. It helps to include:</p>
+<details><summary>The VPN turned off by itself.</summary>
+<p>Some phones close apps to save battery. Open the app again and it reconnects. To make this rare, turn on "Always-on VPN" as described above.</p></details>
+
+<h2 id="privacy">Privacy</h2>
+
+<details><summary>Does the app keep a record of what I do?</summary>
+<p>No. The app keeps no record of what you do online and sends nothing to us. Your VPN service carries your traffic and has its own rules, so choose one you trust. See the <a href="privacy.html">Privacy policy</a>.</p></details>
+
+<details><summary>How do I delete everything the app has saved?</summary>
+<p>Delete a saved VPN inside the app to remove it. To remove everything, uninstall the app. We hold nothing about you, so there is nothing more to delete.</p></details>
+
+<details><summary>I got a new phone. How do I move my VPN?</summary>
+<p>Install the app on the new phone and import your set-up file again. For your safety, VPN details are not copied through phone backups.</p></details>
+
+<h2 id="contact-us">Contact us</h2>
+<p>Write to us on our <a href="https://github.com/prk94/VPN-App/issues">public help board</a>. So we can help quickly, tell us:</p>
 <ul>
 <li>your phone model and Android version;</li>
 <li>the app version, shown on the About screen;</li>
-<li>what you did, what you expected and what happened, including any error text.</li>
+<li>what you did and what happened, with any message the app showed.</li>
 </ul>
-<div class="note"><p><strong>Never post a configuration file or private key.</strong> The issue tracker is public. Anyone holding your private key can use your VPN account.</p></div>
-
-<h2 id="report-a-security-problem">Report a security problem</h2>
-<p>If you believe you have found a security flaw, please do not publish its details. Open an issue that says only that you have a security report, and the developer will arrange a private way to receive it.</p>
+<div class="note"><p><strong>Never share your set-up file.</strong> The help board is public, and anyone who has your file can use your VPN account.</p></div>
+<p>Found a security problem? Please do not post the details publicly. Write only that you have a security report, and we will arrange a private way to receive it.</p>
 </article>
 </div>
 </main>
